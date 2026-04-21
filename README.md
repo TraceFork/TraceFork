@@ -1,16 +1,25 @@
-## Hi there 👋
+## 👋 Welcome to My Corner of the Web
 
-<!--
-**TraceFork/TraceFork** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I'm a passionate developer and cybersecurity enthusiast who thrives at the intersection of **secure code, critical systems, and ideas**. Currently studying **Computer Applications specializing in Cybersecurity**, I spend my time crafting secure solutions in **C++**, **Python3**, and **Rust**, while exploring geopolitics.
 
-Here are some ideas to get you started:
+### 🌍 Languages
+English | Hindi | German | Russian
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### 🛡️ What Drives Me
+- **Programming** — Building systems that matter
+- **Cybersecurity** — Protecting the digital frontier
+- **Geopolitics** — Understanding the world's complex dynamics
+
+### 🛠️ Tech Stack
+**Languages:** C++ | Python3 | Rust  
+**Editors:** Neovim | Sublime Text
+
+### 💭 Philosophy
+> *"Borrow the world, own nothing—yet control everything."* — Rust  
+> *"Silence the boilerplate, let intent speak."* — Kotlin  
+> *"Abstraction is power—until you forget the machine beneath."* — C++  
+> *"Elegance is when logic feels like instinct."* — Python3
+
+---
+
+**Admin:** [@TraceFork](https://github.com/TraceFork) ☺️
