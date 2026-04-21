@@ -1,4 +1,4 @@
-## 👋 Welcome to My Corner of the Web
+## 👋 Welcome to My Corner
 
 I'm a passionate developer and cybersecurity enthusiast who thrives at the intersection of **secure code, critical systems, and ideas**. Currently studying **Computer Applications specializing in Cybersecurity**, I spend my time crafting secure solutions in **C++**, **Python3**, and **Rust**, while exploring geopolitics.
 
