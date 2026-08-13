@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TraceFork — Pixel Demo</title>
+  <!-- Readable pixel fonts from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --panel:#08131a;
+      --accent:#6be6b4;
+      --muted:#8a9ba8;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#041018 0%,var(--bg) 100%);
+      color:var(--accent);
+      font-family:'VT323', 'Press Start 2P', monospace;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width:min(980px,96vw);
+      background:radial-gradient(circle at 10% 10%, rgba(11,18,24,0.9), rgba(8,13,18,0.85));
+      border:2px solid rgba(107,230,180,0.06);
+      padding:28px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.6);
+      border-radius:8px;
+    }
+
+    h1{
+      font-family:'Press Start 2P', monospace;
+      font-size:20px;
+      margin:0 0 8px 0;
+      letter-spacing:1px;
+      color:var(--accent);
+      text-rendering:optimizeLegibility;
+    }
+
+    .header-art{
+      font-family:monospace;
+      color:var(--muted);
+      white-space:pre;
+      font-size:10px;
+      margin-bottom:12px;
+      line-height:0.9;
+    }
+
+    p.lead{color:var(--muted);font-size:13px;margin:6px 0 16px 0}
+
+    .terminal{
+      background:linear-gradient(180deg, rgba(0,0,0,0.32), rgba(2,6,8,0.3));
+      border:1px solid rgba(255,255,255,0.02);
+      padding:14px;
+      border-radius:6px;
+      min-height:160px;
+      font-family:'VT323', monospace;
+      font-size:20px;
+      color:var(--accent);
+      overflow:auto;
+      box-shadow: inset 0 -8px 24px rgba(0,0,0,0.6);
+    }
+
+    .prompt{display:flex;gap:8px;align-items:flex-start}
+    .prompt .label{color:#7ee6c3}
+    .input{outline:none;border:none;background:transparent;color:var(--accent);flex:1;font-family:inherit;font-size:inherit}
+
+    .muted{color:var(--muted);font-size:13px;margin-top:10px}
+
+    a.support{color:var(--accent);text-decoration:none;font-weight:700}
+
+    /* Crisp pixel rendering for the pixel font */
+    .pixelize{image-rendering:pixelated; text-shadow: 0 0 0 rgba(0,0,0,0);}
+
+    @media (max-width:520px){
+      h1{font-size:14px}
+      .terminal{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header-art pixelize">████████████████████████████████████████████████████████████
+█─▄▄▄─█─▄▄─██▀▄─██▄─▄▄─█─▄▄─█▄─▄█─▄▄─█─▄▄▄▄█▄─▄▄▀█─▄▄─█▄─▄▄▀█─▄▄─█─▄─▄─█
+█─███▀█─██─██─▀─███─▄█▀█─██─██─██─██─█▄▄▄▄─██─▄─▄█─██─██─▄─▄█─██─█─███─█
+▀▄▄▄▄▄▀▄▄▄▄▀▄▄▀▄▄▀▀▄▄▄▄▄▀▄▄▄▄▀▄▄▄▀▄▄▄▄▀▄▄▄▄▄▀▄▄▀▄▄▀▄▄▄▄▀▄▄▀▄▄▀▄▄▄▄▀▄▄▄▀▄▄▀</div>
+
+    <h1>TraceFork — Pixel Demo</h1>
+    <p class="lead">A readable pixel-style demo. Try the tiny interactive terminal below. Support: <a class="support" href="mailto:tracefork@secretary.net">tracefork@secretary.net</a></p>
+
+    <div class="terminal" id="terminal" role="log" aria-live="polite"></div>
+
+    <div style="height:8px"></div>
+    <div class="prompt" aria-hidden="false">
+      <span class="label">&gt;</span>
+      <input id="cmd" class="input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help and press Enter" />
+    </div>
+
+    <p class="muted">This demo uses the Google Fonts "Press Start 2P" and "VT323" for a retro pixel appearance while keeping good readability.</p>
+  </div>
+
+  <script>
+    // Simple terminal logic — runs in docs/index.html or Pages (won't run in README on github.com)
+    (function(){
+      const term = document.getElementById('terminal');
+      const input = document.getElementById('cmd');
+      const promptLabel = '> ';
+
+      const history = [];
+      let histPos = 0;
+
+      function writeLine(text){
+        const el = document.createElement('div');
+        el.textContent = text;
+        term.appendChild(el);
+        term.scrollTop = term.scrollHeight;
+      }
+
+      function showHelp(){
+        writeLine('help — show commands');
+        writeLine('about — short about text');
+        writeLine('email — show support email');
+        writeLine('clear — clear the terminal');
+      }
+
+      writeLine('TraceFork interactive pixel terminal. Type "help".');
+
+      input.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter'){
+          const v = input.value.trim();
+          if(!v) return;
+          history.push(v);
+          histPos = history.length;
+          writeLine(promptLabel + v);
+          input.value = '';
+
+          switch(v.toLowerCase()){
+            case 'help': showHelp(); break;
+            case 'about': writeLine('Cybersecurity-focused developer: C++, Python, Rust — minimalist, performance-minded.'); break;
+            case 'email': writeLine('Support: tracefork@secretary.net'); break;
+            case 'clear': term.textContent = ''; break;
+            default: writeLine('unknown command — type help');
+          }
+        } else if(e.key === 'ArrowUp'){
+          if(history.length===0) return;
+          histPos = Math.max(0, histPos-1);
+          input.value = history[histPos] || '';
+          e.preventDefault();
+        } else if(e.key === 'ArrowDown'){
+          histPos = Math.min(history.length, histPos+1);
+          input.value = history[histPos] || '';
+          e.preventDefault();
+        }
+      });
+
+      // Focus the input on click anywhere
+      document.body.addEventListener('click', ()=>input.focus());
+      // Focus initially
+      input.focus();
+    })();
+  </script>
+</body>
+</html>
